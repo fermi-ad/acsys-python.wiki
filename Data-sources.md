@@ -4,6 +4,8 @@ DPM accepts data sources with a left arrow appended to the request string. e.g.,
 
 The `.start` methods accept the data source string as a convenience for lists of devices with the same source. e.g., `dpm.start('LOGGERDURATION:3600000:MCR')`
 
+Also, these strategies can be used together. Passing the data source to the `start` method will be effectively the default for any requests that don't specify a data source.
+
 _*NOTE:*_ When the DPM you are connected to goes down, the client will try to reconnect to another DPM quickly for seamless data. When requesting large data using a data logger data source, the new DPM will start the request anew if a DPM switch happens while receiving data. This switching will cause duplicate data. For now, watching `dpm.desired_node` for a change will let you know if this happens.
 
 ## FTP
