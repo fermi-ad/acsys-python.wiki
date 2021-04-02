@@ -22,17 +22,15 @@ LOGGER accepts a T1, T2, and Node name. The node name is optional. The DPM will 
 
 The T1 and T2 times are in UTC ms.
 
-## LOGGERPOINT:T1:WINDOW:NODE
+## LOGGERSINGLE:T1:WINDOW:NODE
 
-_This is not yet implemented but will be soon._
+LOGGERSINGLE returns a single data point within the window around the T1 time.
 
-LOGGERPOINT returns a single data point within the window around the T1 time.
-
-LOGGERPOINT accepts T1, window, and node. The node name is optional.  
+LOGGERSINGLE accepts T1, window, and node. The node name is optional.  
 
 The T1 time is in UTC ms.
 
-The window time is in ms.
+The window duration is in ms.
 
 ## LOGGERDURATION:DURATION:NODE
 
