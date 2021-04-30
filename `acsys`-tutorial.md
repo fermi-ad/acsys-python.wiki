@@ -1,5 +1,3 @@
-# `acsys` Tutorial
-
 Our control system contains a rich set of services and resources to keep the accelerator running. Although it uses many different technologies to accomplish this, the fundamental tech that pulls it all together is the ACNET network transport. This Wiki page shows how a Python script can participate in the ACNET network. Most Python programmers will use higher-level packages when interacting with control system services. This page is primarily targeted for authors of those packages.
 
 ## Brief Intro to ACNET
