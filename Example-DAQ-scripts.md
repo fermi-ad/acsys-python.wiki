@@ -281,13 +281,12 @@ async def my_app(con):
 
         # Process incoming data
         async for evt_res in dpm:
-            if isinstance(evt_res, acsys.dpm.ItemData):
-                if evt_res.isReadingFor(0):
-                    # Show current setting value
-                    print(evt_res)
-                    # Increment the current setting by 1
-                    await dpm.apply_settings([(0, evt_res.data + 1)])
-                    # NOTE: These settings are driven by request rate, in this case 1Hz.
+            if evt_res.isReadingFor(0):
+                # Show current setting value
+                print(evt_res)
+                # Increment the current setting by 1
+                await dpm.apply_settings([(0, evt_res.data + 1)])
+                # NOTE: These settings are driven by request rate, in this case 1Hz.
 
 acsys.run_client(my_app)
 
