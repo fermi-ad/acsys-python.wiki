@@ -295,7 +295,7 @@ acsys.run_client(my_app)
 
 ## One-off setting
 
-This script makes a single setting and exits.
+This script makes a single setting and exits. Note that the DRF requests specify the `N` event. This represents the "never" event and it tells DPM to not set up this entry for acquisition (i.e. it's only to be used for settings.)
 
 ```python
 #!/usr/bin/env python3
@@ -310,10 +310,7 @@ async def my_app(con):
         await dpm.enable_settings(role='testing')
 
         # Add acquisition requests
-        await dpm.add_entry(0, 'Z:CUBE_X.SETTING')
-
-        # Start acquisition
-        await dpm.start()
+        await dpm.add_entry(0, 'Z:CUBE_X.SETTING@N')
 
         # Set an arbitrary value
         await dpm.apply_settings([(0, 42)])
@@ -337,17 +334,14 @@ async def my_app(con):
         await dpm.enable_settings(role='testing')
 
         # Add acquisition requests
-        await dpm.add_entry(0, 'Z:CUBE_X.SETTING')
-        await dpm.add_entry(1, 'Z:CUBE_Y.SETTING')
-        await dpm.add_entry(2, 'Z:CUBE_Z.SETTING')
-
-        # Start acquisition
-        await dpm.start()
+        await dpm.add_entry(0, 'Z:CUBE_X.SETTING@N')
+        await dpm.add_entry(1, 'Z:CUBE_Y.SETTING@N')
+        await dpm.add_entry(2, 'Z:CUBE_Z.SETTING@N')
 
         # Set an arbitrary value
-        await dpm.apply_settings([(0, 42)])
-        await dpm.apply_settings([(1, 42)])
-        await dpm.apply_settings([(2, 42)])
+        await dpm.apply_settings([(0, 42),
+                                  (1, 42),
+                                  (2, 42)])
 
 acsys.run_client(my_app)
 
