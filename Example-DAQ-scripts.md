@@ -303,14 +303,16 @@ This script makes a single setting and exits. Note that the DRF requests specify
 import acsys.dpm
 
 async def my_app(con):
-    # Check kerberos credentials and enable settings
-    await dpm.enable_settings(role='testing')
+    # Setup context
+    async with acsys.dpm.DPMContext(con) as dpm:
+        # Check kerberos credentials and enable settings
+        await dpm.enable_settings(role='testing')
 
-    # Add acquisition requests
-    await dpm.add_entry(0, 'Z:CUBE_X.SETTING@N')
+        # Add acquisition requests
+        await dpm.add_entry(0, 'Z:CUBE_X.SETTING@N')
 
-    # Set an arbitrary value
-    await dpm.apply_settings([(0, 42)])
+        # Set an arbitrary value
+        await dpm.apply_settings([(0, 42)])
 
 acsys.run_client(my_app)
 
