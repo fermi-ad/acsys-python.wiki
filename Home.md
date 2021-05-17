@@ -12,6 +12,8 @@ A [[acsys tutorial]] page shows how to use the low-level API.
 
 [[acsys.dpm]] -- An API for using the Data Pool Manager (DPM).
 
+[[acsys.scaling]] -- An API to access the scaling service.
+
 [[acsys.sync]] -- An API for using the SYNCD service; a service that delivers clock and state event information.
 
 ## Modules
