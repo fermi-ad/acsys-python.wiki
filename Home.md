@@ -88,7 +88,7 @@ Constructs a new `Status` value. `val` must be a value that matches a signed, 16
 
 `Status` is derived from `Exception` so these values can be raised. Very few positive statuses are used in ACNET services so the general philosophy of this package is to deliver reply data if the status is non-fatal. Fatal statuses will be raised.
 
-##### `.errCode` - property
+##### `.err_code` - property
 
 Property that returns the error code of the status.
 
@@ -96,14 +96,14 @@ Property that returns the error code of the status.
 
 Property that returns the facility code of the status.
 
-##### `.isFatal` - property
+##### `.is_fatal` - property
 
 Property that returns `True` if the error code is less than 0, `False` otherwise.
 
-##### `.isSuccess` - property
+##### `.is_success` - property
 
 Property that returns `True` if the error code is 0, `False` otherwise.
 
-##### `.isWarning` - property
+##### `.is_warning` - property
 
 Property that returns `True` if the error code is greater than 0, `False` otherwise. Most, if not all, functions and methods in the `acsys` package will silently treat warning statuses as success, so this property has limited use but is included for completeness.
