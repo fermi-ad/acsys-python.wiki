@@ -157,14 +157,14 @@ async def my_app(con):
 
             # Look for readings from the room temperature.
 
-            if ii.isReadingFor(0):
+            if ii.is_reading_for(0):
                 fan_duty = min(max(ii.data - 70, 0), 20) * 5.0
                 await dpm.apply_settings([(1, fan_duty)])
 
             # Look for results from setting the fan. If fatal,
             # log a warning.
 
-            elif ii.isStatusFor(1):
+            elif ii.is_status_for(1):
                 if ii.status.isFatal:
                     log.warning('cannot set fan speed: %s', ii.status)
 
