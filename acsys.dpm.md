@@ -90,6 +90,14 @@ async def my_app(con):
 
 Readings from the control system are returned in instances of this class. Scripts don't create instances.
 
+**`.is_reading_for(*tags)`
+
+Returns `True` if the `.tag` property is found in the passed list of tags.
+
+**`.is_status_for(*tags)`
+
+This method always returns `False` for instances of this class.
+
 **`.tag`** - _property_
 
 **`.stamp`** - _property_
@@ -109,6 +117,14 @@ Contains a dictionary of meta-information: ___di___ holds the device index, ___n
 **`ItemStatus(tag, status)`**
 
 Status information are returned in instances of this class. Scripts don't create instances.
+
+**`.is_reading_for(*tags)`
+
+This method always returns `False` for instances of this class.
+
+**`.is_status_for(*tags)`
+
+Returns `True` if the `.tag` property is found in the passed list of tags.
 
 **`.tag`** - _property_
 
