@@ -138,7 +138,7 @@ The error status reported for the DRF item.
 
 These are globally available functions defined in this module.
 
-**`@available_dpms(con)`**
+**`available_dpms(con)`**
 
 Returns a list of node names hosting a DPM. If no DPMs are running, an empty list is returned.
 
