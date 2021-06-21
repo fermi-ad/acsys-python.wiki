@@ -67,7 +67,7 @@ async def my_app(con):
 
         # Process incoming data
         async for evt_res in dpm:
-            if isinstance(evt_res, acsys.dpm.ItemData):
+            if evt_res.is_reading_for(0):
                 # Exit condition: empty data means we're done
                 if evt_res.data == []:
                     break
@@ -246,7 +246,7 @@ async def my_app(con):
 
         # Process incoming data
         async for evt_res in dpm:
-            if isinstance(evt_res, acsys.dpm.ItemData):
+            if evt_res.is_reading_for(0):
                 print(evt_res)
 
 acsys.run_client(my_app)
@@ -281,7 +281,7 @@ async def my_app(con):
 
         # Process incoming data
         async for evt_res in dpm:
-            if evt_res.isReadingFor(0):
+            if evt_res.is_reading_for(0):
                 # Show current setting value
                 print(evt_res)
                 # Increment the current setting by 1
@@ -345,4 +345,3 @@ async def my_app(con):
 acsys.run_client(my_app)
 
 ```
-
