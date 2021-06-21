@@ -2,7 +2,7 @@ All of these requests depend on forming a valid DRF request. Please refer to the
 
 # Live data
 
-Live data is steamed from the control system and never ends. Once you begin iterating over the data at `async for evt_res in dpm`, it will not stop until you explicitly stop by leaving the context with a `break` or `exit`.
+Live data is streamed from the control system and never ends. Once you begin iterating over the data at `async for evt_res in dpm`, it will not stop until you explicitly stop by leaving the context with a `break` or `exit`.
 
 ```python
 #!/usr/bin/env python3
