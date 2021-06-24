@@ -4,6 +4,8 @@ This API is based upon the one we provided in our Python 2.7 library and tries t
 
 An [[acsys.dpm tutorial|acsysdpm_tutorial]] is provided.
 
+**NOTE: This page documents the v0.x branch of the `acsys` package.**
+
 # API Reference
 
 ## Classes
