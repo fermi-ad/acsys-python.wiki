@@ -84,6 +84,8 @@ async def my_app(con):
     return
 ```
 
+**NOTE: Creating `DPMContext` objects is relatively expensive since it needs to do some network chit chat. If you are looping through functions that need access to Data Pool Services, it's better form to pass in the `dpm` object obtained from the `async-with-statement` rather than creating new `DPMContext` objects over and over.**
+
 ***
 
 #### `ItemData`
