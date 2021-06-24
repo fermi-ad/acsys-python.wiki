@@ -4,13 +4,13 @@ This API is based upon the one we provided in our Python 2.7 library and tries t
 
 An [[acsys.dpm tutorial|acsysdpm_tutorial]] is provided.
 
-## API Reference
+# API Reference
 
-### Classes
+## Classes
 
-***
+### `DPM`
 
-#### `DPM`
+An instance of the `DPM` class maintains a connection to a remote Data Pool Manager, along with the current configuration of the connection. These objects allow you to add devices to read, start and stop data acquisition, and even perform settings.
 
 **`DPM()`**
 
@@ -67,7 +67,7 @@ Stops data acquisition. The current list of requests is kept and can be restarte
 
 ***
 
-#### `DPMContext`
+### `DPMContext`
 
 **`DPMContext(con, *, dpm_node=None)`**
 
@@ -88,7 +88,7 @@ async def my_app(con):
 
 ***
 
-#### `ItemData`
+### `ItemData`
 
 **`ItemData(tag, stamp, cycle, data, micros=None)`**
 
@@ -116,7 +116,7 @@ Contains a dictionary of meta-information: ___di___ holds the device index, ___n
 
 ***
 
-#### `ItemStatus`
+### `ItemStatus`
 
 **`ItemStatus(tag, status)`**
 
@@ -138,7 +138,7 @@ This field indicates the DRF request with which this status message is associate
 
 The error status reported for the DRF item.
 
-### Functions
+## Functions
 
 These are globally available functions defined in this module.
 
