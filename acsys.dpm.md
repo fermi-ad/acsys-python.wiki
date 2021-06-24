@@ -55,6 +55,8 @@ Removes the entry associated with the ___tag___ from the set of requests. This d
 
 Returns an async generator which yields the replies from DPM. The optional parameter, ___tmo___, specifies a timeout between replies. If this time is exceeded, an `asyncio.TimeoutError` is raised.
 
+The generator will return `ItemData` and `ItemStatus` objects. Each of these objects has a `.tag` property indicating to which DRF request this object is associated. Use the `.is_reading_for()` and `.is_status_for()` methods of these classes to recognize them (instead of using `isinstance()` or `hasattr()`.)
+
 **`.start()`** - _async method_
 
 Stops acquisition, if it was active, and starts data acquisition using the latest set of requests built using `.add_entry()`, `.add_entries()`, `.remove_entry()`, and `.clear_list()`.
