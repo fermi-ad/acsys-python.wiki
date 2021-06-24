@@ -38,7 +38,7 @@ async with acsys.dpm.DPMContext(con) as dpm:
     # cleaned up no matter how this block is exited.
 ```
 
-The `dpm` object is an "async iterator". At the moment it won't return anything since no acquisition requests have been specified so let's specify one:
+The `dpm` object is ready to return data. However, at the moment, it won't return anything since no acquisition requests have been specified so let's specify one:
 
 ```python
 await dpm.add_entry(0, 'M:OUTTMP@p,1000')
@@ -59,7 +59,7 @@ When `.start()` completes, the `dpm` object will generate replies. If all reques
 After setting up the data requests and starting the acquisition, scripts will enter an `async-for-loop`to read the data:
 
 ```python
-async for ii in dpm:
+async for ii in dpm.replies():
 
     # 'ii' will be an instance of ItemData or ItemStatus
 ```
@@ -93,7 +93,7 @@ async def my_app(con):
 
         # Process incoming data
 
-        async for ii in dpm:
+        async for ii in dpm.replies():
             log.info(str(ii))
 
 acsys.run_client(my_app)
@@ -153,7 +153,7 @@ async def my_app(con):
 
         # Loop through the stream of replies.
 
-        async for ii in dpm:
+        async for ii in dpm.replies():
 
             # Look for readings from the room temperature.
 
