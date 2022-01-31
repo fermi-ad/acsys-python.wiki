@@ -80,13 +80,25 @@ The `acsys.status` module defines and implements the ACNET error status type, `S
 
 #### Classes
 
-##### `Status(val)`
+##### `Status.create(val)`
 
-Constructs a new `Status` value. `val` must be a value that matches a signed, 16-bit integer. Scripts shouldn't create their own `Status` value because all the recognized values should already be defined as module-level constants.
+Constructs a new `Status` value. `val` must be a value that matches a signed, 16-bit integer. Scripts shouldn't create their own `Status` value because all the recognized values should already be defined as module-level constants. To instantiate a `Status` object from a status code, use:
+```python
+st = Status.create(status_code)
+```
 
 `Status` types are organized into groups called facilities. Within each facility, an error code is defined. Positive codes indicate success but could provide extra information associated with the reply data. Negative codes are fatal and will terminate a request (meaning a fatal status will always be in the last reply of a request.)
 
-`Status` is derived from `Exception` so these values can be raised. Very few positive statuses are used in ACNET services so the general philosophy of this package is to deliver reply data if the status is non-fatal. Fatal statuses will be raised.
+Some types of `Status` are derived from `Exception` so they can be raised (`AcnetException`). Very few positive statuses are used in ACNET services so the general philosophy of this package is to deliver reply data if the status is non-fatal. Fatal statuses will be raised, and can be captured as:
+
+```python
+try:
+    # do something that may raise an exception
+except AcnetDestinationQueueFull as aeqf:
+    # capture explicit error status for ACNET_QUEFULL
+except AcnetException as aex:
+    # Capture general exception
+```
 
 ##### `.err_code` - property
 
