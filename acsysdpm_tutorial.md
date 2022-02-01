@@ -139,7 +139,7 @@ log.setLevel(logging.INFO)
 
 async def my_app(con):
     async with acsys.dpm.DPMContext(con) as dpm:
-        await dpm.enable_settings()
+        await dpm.enable_settings(role='testing')
 
         # Set-up our two devices. The second device uses the "N" event,
         # which never occurs, so it won't generate replies.
