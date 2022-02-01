@@ -141,8 +141,8 @@ async def my_app(con):
     async with acsys.dpm.DPMContext(con) as dpm:
         await dpm.enable_settings()
 
-        # Set-up our two devices. The second device uses the $FF event,
-        # which never fires, so it won't generate replies.
+        # Set-up our two devices. The second device uses the "N" event,
+        # which never occurs, so it won't generate replies.
 
         await dpm.add_entry(0, 'Z:RMTEMP@p,10s')
         await dpm.add_entry(1, 'Z:RMFAN.SETTING@N')
