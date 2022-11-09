@@ -24,7 +24,7 @@ A convenience method. ___entries___ is a list of tag/drf pairs which will be fed
 
 **`.add_entry(tag, drf)`** - _async method_
 
-Adds an acquisition request to the set. ___tag___ is an integer that identifies this request. It will be provided when data is returned so the script can route the value correctly. ___drf___ is a string describing the acquisition request using the [[drf:wiki|DRF2]] format.
+Adds an acquisition request to the set. ___tag___ is an integer that identifies this request. It will be provided when data is returned so the script can route the value correctly. ___drf___ is a string describing the acquisition request using the [DRF](https://www-bd.fnal.gov/controls/public/drf2/) format.
 
 **`.apply_settings(settings)`** - _async method_
 
