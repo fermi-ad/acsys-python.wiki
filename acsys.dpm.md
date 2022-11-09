@@ -2,7 +2,7 @@ This package lets scripts interact with the ACSys Data Pool Manager (DPM). The D
 
 This API is based upon the one we provided in our Python 2.7 library and tries to be somewhat compatible with it. Future versions may try to incorporate more *async* concepts. We welcome suggestions for improving this API.
 
-An [[acsys.dpm tutorial|acsysdpm_tutorial]] is provided.
+An [[acsys.dpm_tutorial]] is provided.
 
 **NOTE: This page documents the v0.x branch of the `acsys` package.**
 
