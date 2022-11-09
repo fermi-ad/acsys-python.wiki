@@ -5,9 +5,6 @@ All of these requests depend on forming a valid DRF request. Please refer to the
 Live data is streamed from the control system and never ends. Once you begin iterating over the data at `async for evt_res in dpm`, it will not stop until you explicitly stop by leaving the context with a `break` or `exit`.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 import sys
 import acsys.dpm
 
@@ -45,9 +42,6 @@ Refer to the [Data Sources](https://github.com/fermi-controls/acsys-python/wiki/
 Data logger data is returned in chunks of 487 data points with a final empty chunk to indicate that the response is complete. You must include an exit condition or the script will simply continue to run without response.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 import acsys.dpm
 
 results = {
@@ -229,9 +223,6 @@ Here is an example of a response from a data logger request. `tag` matches the f
 FTP responses have the same structure as data logger responses. The FTP data source can be used to request a rate faster than 15Hz.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 import acsys.dpm
 
 async def my_app(con):
@@ -262,9 +253,6 @@ Settings require a valid Kerberos ticket and that your Fermilab username is regi
 This script gets data every 1 second and sets the device after reading the current setting.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 import acsys.dpm
 
 async def my_app(con):
@@ -297,9 +285,6 @@ acsys.run_client(my_app)
 This script makes a single setting and exits. Note that the DRF requests specify the `N` event. This represents the "never" event and it tells DPM to not set up this entry for acquisition (i.e. it's only to be used for settings.)
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 import acsys.dpm
 
 async def my_app(con):
@@ -321,9 +306,6 @@ acsys.run_client(my_app)
 This script makes a single setting to three devices and exits.
 
 ```python
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 import acsys.dpm
 
 async def my_app(con):
