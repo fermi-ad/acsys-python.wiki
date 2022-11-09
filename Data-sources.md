@@ -1,4 +1,4 @@
-Data sources are an extension of the [[Data Request Format|DRF]] (DRF) format and not a formal component of the specification.
+Data sources are an extension of the [[Data Request Format|https://www-bd.fnal.gov/controls/public/drf2/]] (DRF) format and not a formal component of the specification.
 
 DPM accepts data sources with a left arrow appended to the request string. e.g., `G:AMANDA@P,30000,TRUE<-LOGGERDURATION:3600000:MCR`
 
