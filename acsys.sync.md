@@ -43,7 +43,7 @@ Simple class to hold clock event information.
 
 Creates an instance. Scripts typically don't create these objects but, instead, receive them from @get_events()@.
 
-**`.stamp@`** - _property_
+**`.stamp`** - _property_
 
 The timestamp of when the event occurred.
 
