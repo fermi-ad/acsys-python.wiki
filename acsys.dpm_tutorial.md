@@ -1,4 +1,4 @@
-The DPM API follows closely the underlying protocol to the Data Pool Manager; create a DPM context, add a set of requests using the DRFv2 format, and start acquisition. In this tutorial, we'll start simple and build up to more advanced examples.
+The DPM API follows closely the underlying protocol to the Data Pool Manager; create a DPM context, add a set of requests using the [DRF](https://www-bd.fnal.gov/controls/public/drf2/) format, and start acquisition. In this tutorial, we'll start simple and build up to more advanced examples.
 
 ## Example 1 -- Querying Available DPMs
 
