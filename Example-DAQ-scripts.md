@@ -22,7 +22,7 @@ async def my_app(con):
         async for evt_res in dpm:
             if evt_res.is_reading_for(0):
                 # This 0 argument matches the tag in `add_entry`
-                if evt_res.isReadingFor(0):
+                if evt_res.is_reading_for(0):
                     print(evt_res)
                 else:
                     # This is responses to tags that aren't 0
