@@ -16,11 +16,10 @@ We plan to auto-detect when FTP is required rather than the user explicitly requ
 
 ## LOGGER:T1:T2:NODE
 
-LOGGER returns array data at a given rate between T1 and T2. Data timestamps are in us.
+LOGGER returns array data at a given rate between T1 and T2. The T1 and T2 times are in UTC ms. The returned data timestamps are in us.
 
 LOGGER accepts a T1, T2, and Node name. The node name is optional. The DPM will do its best to find a node to satisfy your request.
 
-The T1 and T2 times are in UTC ms.
 
 ## LOGGERSINGLE:T1:WINDOW:NODE
 
